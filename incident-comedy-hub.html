@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Incident Comedy Hub — ମଜାଦାର ଘଟଣା</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --card-hover: #263349;
+      --primary: #f59e0b;
+      --primary-hover: #d97706;
+      --secondary: #38bdf8;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', 'Noto Sans Oriya', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    /* Header Section */
+    header {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #0f172a 100%);
+      padding: 28px 20px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Controls: Search & Add Button */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background-color: var(--card-bg);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box:focus {
+      border-color: var(--primary);
+    }
+
+    .btn-add {
+      background-color: var(--primary);
+      color: #0f172a;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.15s, background-color 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-add:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Category Filter Pills */
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+      scrollbar-width: none;
+    }
+
+    .categories::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-btn {
+      background-color: var(--card-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .cat-btn.active, .cat-btn:hover {
+      background-color: var(--secondary);
+      color: #0f172a;
+      border-color: var(--secondary);
+    }
+
+    /* Story Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      background-color: var(--card-hover);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background-color: rgba(56, 189, 248, 0.15);
+      color: var(--secondary);
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .card-body {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      margin-bottom: 18px;
+      white-space: pre-line;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .reaction-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .react-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+
+    .react-btn:hover {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: var(--primary);
+    }
+
+    .react-btn.liked {
+      background: rgba(245, 158, 11, 0.25);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .copy-btn:hover {
+      color: var(--secondary);
+    }
+
+    /* Modal Form */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 200;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 480px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal h2 {
+      margin-bottom: 16px;
+      color: var(--primary);
+      font-size: 1.3rem;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-cancel {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--primary);
+      color: #0f172a;
+      font-weight: 700;
+      padding: 10px 22px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      z-index: 300;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      grid-column: 1 / -1;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>😂 Incident Comedy Hub</h1>
+    <p>ଜୀବନର ସବୁଠାରୁ ମଜାଦାର ଓ ଅଜବ ଘଟଣାଗୁଡ଼ିକର ସଂଗ୍ରହ</p>
+  </header>
+
+  <div class="container">
+    <!-- Search and Add Controls -->
+    <div class="controls">
+      <input type="text" id="searchInput" class="search-box" placeholder="ଘଟଣା ଖୋଜନ୍ତୁ (ଉଦାହରଣ: ସ୍କୁଲ, ବସ୍, ସାଙ୍ଗ)..." />
+      <button class="btn-add" id="openModalBtn">+ ନୂଆ ଘଟଣା ଯୋଡ଼ନ୍ତୁ</button>
+    </div>
+
+    <!-- Category Filters -->
+    <div class="categories" id="categoryList">
+      <button class="cat-btn active" data-category="All">ସବୁ (All)</button>
+      <button class="cat-btn" data-category="School & College">ସ୍କୁଲ ଓ କଲେଜ</button>
+      <button class="cat-btn" data-category="Travel">ଯାତ୍ରା (Travel)</button>
+      <button class="cat-btn" data-category="Friends">ସାଙ୍ଗସାଥୀ</button>
+      <button class="cat-btn" data-category="Family">ପରିବାର</button>
+    </div>
+
+    <!-- Stories Grid -->
+    <div class="grid" id="storiesGrid"></div>
+  </div>
+
+  <!-- Add New Incident Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <h2>ନୂଆ ମଜାଦାର ଘଟଣା ଲେଖନ୍ତୁ</h2>
+      <form id="storyForm">
+        <div class="form-group">
+          <label for="storyTitle">ଶୀର୍ଷକ (Title)</label>
+          <input type="text" id="storyTitle" placeholder="ଉଦାହରଣ: ପରୀକ୍ଷା ହଲରେ ନିଦ" required />
+        </div>
+        <div class="form-group">
+          <label for="storyCategory">କାଟାଗୋରୀ (Category)</label>
+          <select id="storyCategory">
+            <option value="School & College">ସ୍କୁଲ ଓ କଲେଜ</option>
+            <option value="Travel">ଯାତ୍ରା (Travel)</option>
+            <option value="Friends">ସାଙ୍ଗସାଥୀ</option>
+            <option value="Family">ପରିବାର</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="storyContent">ଘଟଣାଟି ବିସ୍ତାରରେ ଲେଖନ୍ତୁ</label>
+          <textarea id="storyContent" placeholder="କଣ ଘଟିଥିଲା ଲେଖନ୍ତୁ..." required></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" id="closeModalBtn">ବାତିଲ୍</button>
+          <button type="submit" class="btn-add">ପୋଷ୍ଟ କରନ୍ତୁ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">କପି ହୋଇଗଲା!</div>
+
+  <script>
+    // Default Comedy Incidents Data
+    const defaultStories = [
+      {
+        id: 1,
+        title: "ଭୁଲ୍ ବସରେ ଯାତ୍ରା 🚌",
+        category: "Travel",
+        content: "ଦିନେ ସକାଳେ ତରବର ହୋଇ କଲେଜ ଯିବା ପାଇଁ ବସରେ ଚଢ଼ିଲି। କାନରେ ଇୟରଫୋନ୍ ଲଗାଇ ଝରକା ପାଖରେ ବସିଗଲି। ୩୦ ମିନିଟ୍ ପରେ ଯେତେବେଳେ ମୁଣ୍ଡ ଉଠାଇ ଦେଖିଲି, ବସ୍ ସହର ବାହାରକୁ ପଳାଇଥିଲା! କଣ୍ଡକ୍ଟରଙ୍କୁ ପଚାରିବାରୁ ସେ ହସି ହସି କହିଲେ— 'ଭାଇ, ଏଇଟା କଲେଜ ବସ୍ ନୁହେଁ, ସିଧା ପୁରୀ ଯାଉଛି!'",
+        laughs: 42,
+        likes: 18,
+        userReacted: {}
+      },
+      {
+        id: 2,
+        title: "ସାର୍‌ଙ୍କ ସାମ୍ନାରେ ନକଲ 📝",
+        category: "School & College",
+        content: "ପରୀକ୍ଷା ହଲରେ ମୁଁ ପଛ ବେଞ୍ଚରେ ବସି ସାଙ୍ଗକୁ ଉତ୍ତର ପଚାରୁଥିଲି। ହଠାତ୍ ପଛରୁ ଜଣେ କହିଲେ— 'ତିନି ନମ୍ବର ଉତ୍ତର ମୁଁ କହିଦେବି କି?' ମୁଁ ଖୁସି ହୋଇ ପଛକୁ ବୁଲି ଦେଖିଲା ବେଳକୁ ସ୍କୁଲର ପ୍ରଧାନଶିକ୍ଷକ ଠିଆ ହୋଇଛନ୍ତି! ସେଦିନ ମୋ ମୁହଁ ଦେଖିବା ଭଳି ହୋଇଥିଲା।",
+        laughs: 65,
+        likes: 29,
+        userReacted: {}
+      },
+      {
+        id: 3,
+        title: "ଅଜଣା ଲୋକଙ୍କୁ ସାଙ୍ଗ ଭାବିବା 🤦‍♂️",
+        category: "Friends",
+        content: "ବଜାରରେ ମୋ ସାଙ୍ଗ ଭଳି ସମାନ ସାର୍ଟ ପିନ୍ଧିଥିବା ଜଣେ ପିଲାକୁ ପଛରୁ ଯାଇ ଜୋରରେ ପିଠିରେ ଥାପୁଡ଼ା ମାରିଲି ଆଉ କହିଲି— 'ଆରେ କଣ ବେ, ପଇସା କେବେ ଫେରେଇବୁ?' ସେ ପଛକୁ ବୁଲି ଚାହିଁଲା ବେଳକୁ ଜଣେ ଅଜଣା ୪୦ ବର୍ଷର ଭାଇ! ମୁଁ ସଙ୍ଗେ ସଙ୍ଗେ ଫୋନରେ କଥା ହେବାର ଅଭିନୟ କରି ସେଠାରୁ ଦୌଡ଼ି ପଳାଇଲି।",
+        laughs: 89,
+        likes: 41,
+        userReacted: {}
+      },
+      {
+        id: 4,
+        title: "ମାଆଙ୍କ ଫ୍ଲାଇଙ୍ଗ ଚପଲ 🩴",
+        category: "Family",
+        content: "ମାଆ କହିଥିଲେ ଗ୍ୟାସ୍ ପାଖରେ କ୍ଷୀର ବସିଛି, ଟିକେ ଦେଖୁଥିବୁ। ମୁଁ ମୋବାଇଲରେ ଗେମ୍ ଖେଳିବାରେ ଏତେ ମଗ୍ନ ହୋଇଗଲି ଯେ କ୍ଷୀର ଉତୁରି ସବୁ ଷ୍ଟୋଭ୍ ଉପରେ ପଡ଼ିଗଲା। ମାଆ ରୋଷେଇ ଘରକୁ ଆସିବା ମାତ୍ରେ ମୁଁ ଆଖି ବନ୍ଦ କରିଦେଲି, କାରଣ ଜାଣିଥିଲି ପରବର୍ତ୍ତୀ ସିନ୍ କଣ ହେବ!",
+        laughs: 54,
+        likes: 22,
+        userReacted: {}
+      }
+    ];
+
+    // Load from LocalStorage or use default
+    let stories = JSON.parse(localStorage.getItem('incidentComedyStories')) || defaultStories;
+    let currentCategory = 'All';
+    let searchQuery = '';
+
+    const grid = document.getElementById('storiesGrid');
+    const searchInput = document.getElementById('searchInput');
+    const categoryBtns = document.querySelectorAll('.cat-btn');
+    const modalOverlay = document.getElementById('modalOverlay');
+    const openModalBtn = document.getElementById('openModalBtn');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const storyForm = document.getElementById('storyForm');
+    const toast = document.getElementById('toast');
+
+    function saveStories() {
+      localStorage.setItem('incidentComedyStories', JSON.stringify(stories));
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    function renderStories() {
+      grid.innerHTML = '';
+
+      const filtered = stories.filter(story => {
+        const matchesCategory = currentCategory === 'All' || story.category === currentCategory;
+        const matchesSearch = story.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                              story.content.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchesCategory && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">କୌଣସି ଘଟଣା ମିଳିଲା ନାହିଁ। ନୂଆ ଘଟଣା ଯୋଡ଼ନ୍ତୁ!</div>`;
+        return;
+      }
+
+      filtered.forEach(story => {
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        const laughActive = story.userReacted?.laugh ? 'liked' : '';
+        const likeActive = story.userReacted?.like ? 'liked' : '';
+
+        card.innerHTML = `
+          <div>
+            <div class="card-header">
+              <span class="badge">${escapeHTML(story.category)}</span>
+            </div>
+            <h3 class="card-title">${escapeHTML(story.title)}</h3>
+            <p class="card-body">${escapeHTML(story.content)}</p>
+          </div>
+          <div class="card-footer">
+            <div class="reaction-group">
+              <button class="react-btn ${laughActive}" onclick="toggleReaction(${story.id}, 'laugh')">
+                😂 <span>${story.laughs}</span>
+              </button>
+              <button class="react-btn ${likeActive}" onclick="toggleReaction(${story.id}, 'like')">
+                ❤️ <span>${story.likes}</span>
+              </button>
+            </div>
+            <button class="copy-btn" onclick="copyStory(${story.id})" title="Copy">📋 Copy</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    window.toggleReaction = function(id, type) {
+      const story = stories.find(s => s.id === id);
+      if (!story) return;
+      if (!story.userReacted) story.userReacted = {};
+
+      if (type === 'laugh') {
+        if (story.userReacted.laugh) {
+          story.laughs--;
+          story.userReacted.laugh = false;
+        } else {
+          story.laughs++;
+          story.userReacted.laugh = true;
+        }
+      } else if (type === 'like') {
+        if (story.userReacted.like) {
+          story.likes--;
+          story.userReacted.like = false;
+        } else {
+          story.likes++;
+          story.userReacted.like = true;
+        }
+      }
+
+      saveStories();
+      renderStories();
+    };
+
+    window.copyStory = function(id) {
+      const story = stories.find(s => s.id === id);
+      if (!story) return;
+      const text = `${story.title}\n\n${story.content}`;
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('ଘଟଣାଟି କପି ହୋଇଗଲା! 📋');
+      });
+    };
+
+    // Event Listeners
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderStories();
+    });
+
+    categoryBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        categoryBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCategory = btn.dataset.category;
+        renderStories();
+      });
+    });
+
+    openModalBtn.addEventListener('click', () => {
+      modalOverlay.classList.add('open');
+    });
+
+    closeModalBtn.addEventListener('click', () => {
+      modalOverlay.classList.remove('open');
+    });
+
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) modalOverlay.classList.remove('open');
+    });
+
+    storyForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('storyTitle').value.trim();
+      const category = document.getElementById('storyCategory').value;
+      const content = document.getElementById('storyContent').value.trim();
+
+      if (!title || !content) return;
+
+      const newStory = {
+        id: Date.now(),
+        title,
+        category,
+        content,
+        laughs: 1,
+        likes: 1,
+        userReacted: { laugh: true, like: false }
+      };
+
+      stories.unshift(newStory);
+      saveStories();
+      renderStories();
+      storyForm.reset();
+      modalOverlay.classList.remove('open');
+      showToast('ନୂଆ ଘଟଣା ଯୋଡ଼ାଗଲା! 🎉');
+    });
+
+    // Initial Render
+    renderStories();
+  </script>
+</body>
+</html>
